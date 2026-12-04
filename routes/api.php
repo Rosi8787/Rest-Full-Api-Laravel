@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ShowroomController;
 use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\PaymentController;
 
 use App\Http\Controllers\AuthController;
 
@@ -17,7 +18,7 @@ Route::apiResource('showroom', ShowroomController::class);
 Route::post('/transactions', [TransactionController::class, 'store']);
 Route::get('/users/{id}/cars', function ($id) {
     $user = \App\Models\User::with('ownedCars')->findOrFail($id);
-    return response()->json(['data' => $user]);
+    return response()->json(['data' => $user]); 
 });
 
 Route::post('/register', [AuthController::class, 'register']);
@@ -39,6 +40,8 @@ Route::middleware('auth:api')->group(function(){
 
 //transaction
   Route::apiResource('transactions',TransactionController::class);
+
+  Route::post('/payments', [PaymentController::class, 'pay']);
 
 });
 

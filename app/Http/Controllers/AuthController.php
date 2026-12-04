@@ -60,7 +60,7 @@ class AuthController extends Controller
             'password' => 'required|string'
         ]);
 
-        if (!$token = JWTAuth::classattempt($credentials)) {
+        if (!$token = JWTAuth::attempt($credentials)) {
             return response()->json([
                 'status' => false,
                 'message' => 'invalid email or password'
@@ -107,7 +107,7 @@ class AuthController extends Controller
         // JWTAuth::logout();
 
         try {
-            JWTAuth::logout();
+            JWTAuth::invalidate(JWTAuth::getToken());
 
             return response()->json([
                 'success' => true,
