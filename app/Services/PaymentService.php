@@ -17,7 +17,7 @@ class PaymentService
             'ewallet' => new EwalletPayment(),
             default => throw new InvalidArgumentException(
                 "Pembayaran tidak tersedia"
-            )
+            ) 
         };
         return $payment->pay($amount);
     }
