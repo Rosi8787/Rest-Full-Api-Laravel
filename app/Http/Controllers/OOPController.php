@@ -12,7 +12,7 @@ use InvalidArgumentException;
 class Product
 {
     public string $name;
-    public int $price; 
+    public int $price;
 
     public function __construct(string $name, int $price)
     {
@@ -28,7 +28,6 @@ class Product
 $product = new Product("laptop", 20000);
 
 echo $product->getPrice();
-
 
 
 // Encapsulation

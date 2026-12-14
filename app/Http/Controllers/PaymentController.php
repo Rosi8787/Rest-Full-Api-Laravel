@@ -20,7 +20,7 @@ class PaymentController extends Controller
         $validated = $request->validate([
             'method' => 'required|in:bank,ewallet',
             'amount' => 'required|integer|min:1'
-        ]); 
+        ]);
         try {
             $result = $this->paymentService->processPayment(
                 $validated['method'],
